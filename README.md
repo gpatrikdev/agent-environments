@@ -3,8 +3,13 @@
 ## What this is
 
 The environment definitions for our [Docker Sandboxes](https://docs.docker.com/sandboxes/).
-Each folder is one environment: an `sbxenv.yaml` that pins the agent, its skill kits and
-its MCP servers.
+A sandbox is started from two `sbxenv.yaml` files that `sbx` merges:
+
+- **an environment** (`base/`): what every agent shares, the pinned skill kits and the
+  MCP servers;
+- **an agent** (`agents/<name>/`): which agent runs, plus anything only that agent needs.
+
+So the skill list is written once, and supporting another agent is one small file.
 
 ## What it's for
 
@@ -26,9 +31,25 @@ published, versioned kits.
   so they get their own, stricter review, and this repo must never be mounted into a
   sandbox.
 
-| Environment | Agent | Skills | MCP |
-|---|---|---|---|
-| [`base`](base/sbxenv.yaml) | Claude Code | all 27 from [agent-tooling](https://github.com/gpatrikdev/agent-tooling) | none (dynamic mode) |
+## Layout
+
+```
+base/sbxenv.yaml            shared: skill kits, skills store off, MCP servers
+agents/claude/sbxenv.yaml   agent: claude
+setup.sh                    one-time setup per computer
+```
+
+| Environment | Skills | MCP |
+|---|---|---|
+| [`base`](base/sbxenv.yaml) | all 27 from [agent-tooling](https://github.com/gpatrikdev/agent-tooling) | none (dynamic mode) |
+
+| Agent | Kit | Model access |
+|---|---|---|
+| [`claude`](agents/claude/sbxenv.yaml) | Docker's official Claude Code kit | Anthropic API key or Claude subscription |
+
+When files are merged, later single values override earlier ones, and `kits:` lists
+are combined, so an agent file can add its own kits without repeating the skills.
+MCP servers with the same name are replaced by the later file.
 
 Skill kits are published from
 [gpatrikdev/agent-tooling](https://github.com/gpatrikdev/agent-tooling) as
@@ -51,13 +72,15 @@ run again.
 
 ## Start an environment
 
-Run from your **project** folder and point `sbx` at the environment:
+Run from your **project** folder and give `sbx` the environment, then the agent:
 
 ```console
 cd ~/code/my-project
-sbx env plan ~/agent-environments/base     # preview what will be created
-sbx env run  ~/agent-environments/base --name base-my-project
+sbx env plan ~/agent-environments/base ~/agent-environments/agents/claude   # preview
+sbx env run  ~/agent-environments/base ~/agent-environments/agents/claude --name base-claude-my-project
 ```
+
+`base` on its own has no agent and isn't meant to be run by itself.
 
 Keep this repo **outside** any folder you mount into a sandbox: environment files can
 run commands on your host, so an agent must not be able to edit them.
@@ -65,8 +88,8 @@ run commands on your host, so an agent must not be able to edit them.
 ## Check it
 
 ```console
-sbx inspect base-my-project                       # workspace, kits, MCP mode
-sbx exec base-my-project ls /home/agent/.claude/skills
+sbx inspect base-claude-my-project                       # workspace, kits, MCP mode
+sbx exec base-claude-my-project ls /home/agent/.claude/skills
 ```
 
 Confirm the mounted workspace is your project folder, not this repo.
@@ -77,8 +100,8 @@ A sandbox keeps the kits and settings it was created with. After editing an
 `sbxenv.yaml` (for example bumping a skill version), recreate the sandbox:
 
 ```console
-sbx rm base-my-project
-sbx env run ~/agent-environments/base --name base-my-project
+sbx rm base-claude-my-project
+sbx env run ~/agent-environments/base ~/agent-environments/agents/claude --name base-claude-my-project
 ```
 
 `sbx rm` deletes the sandbox's own filesystem. Files in your mounted project folder

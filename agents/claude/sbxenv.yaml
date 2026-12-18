@@ -1,0 +1,15 @@
+# agents/claude — Claude Code (Docker's official claude kit).
+#
+# Only what is specific to this agent goes here. Shared settings (skills, MCP) live
+# in ../../base; combine the two when starting a sandbox:
+#
+#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
+#
+# Model access: an Anthropic API key (sbx secret set anthropic) or a Claude
+# subscription (type /login inside Claude Code). ./setup.sh sets this up.
+#
+# Agent-specific kits can be added under `kits:` here; they are combined with the
+# skill kits from base, not replacing them.
+
+schemaVersion: "1"
+agent: claude

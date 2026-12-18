@@ -94,6 +94,6 @@ cat <<EOF
 Start an environment from your project folder:
 
   cd ~/code/my-project
-  sbx env run "$REPO_DIR/base" --name base-my-project
+  sbx env run "$REPO_DIR/base" "$REPO_DIR/agents/claude" --name base-claude-my-project
 
 EOF

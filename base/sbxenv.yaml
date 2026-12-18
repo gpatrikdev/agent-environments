@@ -1,7 +1,12 @@
-# base — default environment for everyday work.
+# base — shared settings for everyday work, the same for every agent.
+#
+# This file has no agent on purpose. Combine it with one file from agents/:
+#
+#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
 #
 # Skills: the 27 Matt Pocock skills from gpatrikdev/agent-tooling, each pinned to a
-# version. To change one, bump its version here and recreate the sandbox.
+# version. To change one, bump its version here and recreate the sandbox. Docker puts
+# them into whichever skills folder the chosen agent reads.
 #
 # MCP: none yet. Note that with no servers declared, sandboxes from this file run in
 # dynamic MCP mode (the agent can attach any server registered on your machine).
@@ -9,7 +14,6 @@
 # See https://github.com/docker/sbx-releases/issues/859
 
 schemaVersion: "1"
-agent: claude
 
 kits:
   - docker.io/cicauxd/skill-ask-matt:1.0.0
