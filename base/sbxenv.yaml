@@ -1,0 +1,45 @@
+# base — default environment for everyday work.
+#
+# Skills: the 27 Matt Pocock skills from gpatrikdev/agent-tooling, each pinned to a
+# version. To change one, bump its version here and recreate the sandbox.
+#
+# MCP: none yet. Note that with no servers declared, sandboxes from this file run in
+# dynamic MCP mode (the agent can attach any server registered on your machine).
+# Declaring at least one server under mcp.servers makes the set static.
+# See https://github.com/docker/sbx-releases/issues/859
+
+schemaVersion: "1"
+agent: claude
+
+kits:
+  - docker.io/cicauxd/skill-ask-matt:1.0.0
+  - docker.io/cicauxd/skill-code-review:1.0.0
+  - docker.io/cicauxd/skill-codebase-design:1.0.0
+  - docker.io/cicauxd/skill-diagnosing-bugs:1.0.0
+  - docker.io/cicauxd/skill-domain-modeling:1.0.0
+  - docker.io/cicauxd/skill-grill-me:1.0.0
+  - docker.io/cicauxd/skill-grill-with-docs:1.0.0
+  - docker.io/cicauxd/skill-grilling:1.0.0
+  - docker.io/cicauxd/skill-handoff:1.0.0
+  - docker.io/cicauxd/skill-implement-spec:1.0.0
+  - docker.io/cicauxd/skill-implement:1.0.0
+  - docker.io/cicauxd/skill-improve-codebase-architecture:1.0.0
+  - docker.io/cicauxd/skill-pr:1.0.0
+  - docker.io/cicauxd/skill-prototype:1.0.0
+  - docker.io/cicauxd/skill-research:1.0.0
+  - docker.io/cicauxd/skill-retro:1.0.0
+  - docker.io/cicauxd/skill-setup-matt-pocock-skills:1.0.0
+  - docker.io/cicauxd/skill-tdd:1.0.0
+  - docker.io/cicauxd/skill-teach:1.0.0
+  - docker.io/cicauxd/skill-to-questionnaire:1.0.0
+  - docker.io/cicauxd/skill-to-spec:1.0.0
+  - docker.io/cicauxd/skill-to-tickets:1.0.0
+  - docker.io/cicauxd/skill-triage:1.0.0
+  - docker.io/cicauxd/skill-wait-what:1.0.0
+  - docker.io/cicauxd/skill-wayfinder:1.0.0
+  - docker.io/cicauxd/skill-wizard:1.0.0
+  - docker.io/cicauxd/skill-writing-for-agents:1.0.0
+
+sandboxOptions:
+  # Only the pinned skills above; keep the shared host skills store out.
+  skills: "off"
