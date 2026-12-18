@@ -5,9 +5,9 @@
 #
 #   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
 #
-# Model access: Claude Code asks you to sign in the first time it starts (/login).
-# Optional: keep an Anthropic API key on your computer instead with
-# `sbx secret set anthropic`.
+# Model access: a Claude subscription (type /login inside Claude Code) or an
+# Anthropic API key (sbx secret set anthropic). Either way Docker's proxy keeps the
+# real credential on your computer; the sandbox only sees a placeholder.
 #
 # Agent-specific kits can be added under `kits:` here; they are combined with the
 # skill kits from base, not replacing them.

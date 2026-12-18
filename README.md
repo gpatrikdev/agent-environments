@@ -44,7 +44,7 @@ agents/claude/sbxenv.yaml   agent: claude
 
 | Agent | Kit | Model access |
 |---|---|---|
-| [`claude`](agents/claude/sbxenv.yaml) | Docker's official Claude Code kit | sign in when it starts (`/login`), or an Anthropic API key |
+| [`claude`](agents/claude/sbxenv.yaml) | Docker's official Claude Code kit | `/login` inside Claude Code, or `sbx secret set anthropic` |
 
 When files are merged, later single values override earlier ones, and `kits:` lists
 are combined, so an agent file can add its own kits without repeating the skills.
@@ -71,14 +71,16 @@ signed in on your computer (`gh auth login`).
 
 ### Model access
 
-Nothing to set up: each agent asks you to sign in the first time it starts in a
-sandbox (in Claude Code, `/login`). That sign-in is stored inside the
-sandbox, so it survives stopping and restarting but not `sbx rm`, and the agent can
-read it.
+Either way, the real credential stays on your computer: Docker's proxy adds it to the
+agent's requests, and the sandbox only ever sees a placeholder.
 
-Optional: to keep an API key on your computer instead, store it once with
-`sbx secret set <provider>` (for example `sbx secret set anthropic`). Docker's proxy
-then adds it to the agent's requests and the sandbox only sees a placeholder.
+| Agent | Subscription | API key |
+|---|---|---|
+| Claude Code | type `/login` inside Claude Code; the proxy runs the sign-in | `sbx secret set anthropic` |
+
+Other agents differ (Codex, for example, signs in from your computer with
+`sbx secret set -g openai --oauth`); check the agent's page in the
+[Docker Sandboxes docs](https://docs.docker.com/ai/sandboxes/) when adding one.
 
 ## Start an environment
 
