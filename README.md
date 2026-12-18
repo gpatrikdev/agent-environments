@@ -45,7 +45,7 @@ setup.sh                    one-time setup per computer
 
 | Agent | Kit | Model access |
 |---|---|---|
-| [`claude`](agents/claude/sbxenv.yaml) | Docker's official Claude Code kit | Anthropic API key or Claude subscription |
+| [`claude`](agents/claude/sbxenv.yaml) | Docker's official Claude Code kit | sign in when it starts (`/login`), or an Anthropic API key |
 
 When files are merged, later single values override earlier ones, and `kits:` lists
 are combined, so an agent file can add its own kits without repeating the skills.
@@ -65,10 +65,19 @@ computer:
 ./setup.sh
 ```
 
-The script checks that `sbx` is v0.48.0 or later, signs you in to Docker, sets up model
-access for Claude Code (an Anthropic API key, or a Claude subscription with `/login`),
-and can let sandboxes use your GitHub CLI login. Every step asks first, so it's safe to
-run again.
+The script checks that `sbx` is v0.48.0 or later, signs you in to Docker, and can let
+sandboxes use your GitHub CLI login. Every step asks first, so it's safe to run again.
+
+### Model access
+
+The script doesn't set this up: each agent asks you to sign in the first time it
+starts in a sandbox (in Claude Code, `/login`). That sign-in is stored inside the
+sandbox, so it survives stopping and restarting but not `sbx rm`, and the agent can
+read it.
+
+Optional: to keep an API key on your computer instead, store it once with
+`sbx secret set <provider>` (for example `sbx secret set anthropic`). Docker's proxy
+then adds it to the agent's requests and the sandbox only sees a placeholder.
 
 ## Start an environment
 

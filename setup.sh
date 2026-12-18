@@ -6,8 +6,10 @@
 # It will:
 #   1. check that the sbx CLI is installed and recent enough
 #   2. sign you in to Docker (needed to pull the skill kits)
-#   3. set up model access for Claude Code (API key, or subscription sign-in later)
-#   4. optionally let sandboxes use your GitHub CLI login (for git push, gh, PRs)
+#   3. optionally let sandboxes use your GitHub CLI login (for git push, gh, PRs)
+#
+# Model access is not set up here: each agent asks you to sign in the first time
+# it starts in a sandbox.
 #
 # Safe to run again: every step asks before changing anything.
 
@@ -61,20 +63,7 @@ if ask "Sign in to Docker now? Skip if you're already signed in." y; then
   sbx login
 fi
 
-# ---- 3. Model access for Claude Code ----------------------------------------
-info "Model access for Claude Code"
-echo "  1) Anthropic API key   (stored in your computer's secret store, never in the sandbox)"
-echo "  2) Claude subscription (sign in later with /login inside Claude Code)"
-echo "  3) Skip                (already set up)"
-read -r -p "Choose 1, 2 or 3 [3]: " choice || choice=""
-case "${choice:-3}" in
-  1) sbx secret set anthropic ;;
-  2) echo "OK. The first time Claude Code starts in a sandbox, type /login." ;;
-  3) echo "Skipped." ;;
-  *) warn "unknown choice '$choice'; skipped." ;;
-esac
-
-# ---- 4. GitHub access --------------------------------------------------------
+# ---- 3. GitHub access --------------------------------------------------------
 info "GitHub access inside sandboxes (git push over HTTPS, gh, pull requests)"
 if ! command -v gh >/dev/null 2>&1; then
   echo "The GitHub CLI (gh) isn't installed on this computer; skipping."
@@ -95,5 +84,7 @@ Start an environment from your project folder:
 
   cd ~/code/my-project
   sbx env run "$REPO_DIR/base" "$REPO_DIR/agents/claude" --name base-claude-my-project
+
+The agent asks you to sign in the first time it starts in a sandbox.
 
 EOF
