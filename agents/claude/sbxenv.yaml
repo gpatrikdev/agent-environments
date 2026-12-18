@@ -1,4 +1,4 @@
-# agents/claude — Claude Code (Docker's official claude kit).
+# agents/claude: Claude Code (Docker's official claude kit).
 #
 # Only what is specific to this agent goes here. Shared settings (skills, MCP) live
 # in ../../base; combine the two when starting a sandbox:
