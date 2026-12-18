@@ -36,7 +36,6 @@ published, versioned kits.
 ```
 base/sbxenv.yaml            shared: skill kits, skills store off, MCP servers
 agents/claude/sbxenv.yaml   agent: claude
-setup.sh                    one-time setup per computer
 ```
 
 | Environment | Skills | MCP |
@@ -58,20 +57,22 @@ before an environment can start.
 
 ## One-time setup
 
-Install the [sbx CLI](https://docs.docker.com/sandboxes-cli/install/), then run once per
-computer:
+Install the [sbx CLI](https://docs.docker.com/sandboxes-cli/install/) (v0.48.0 or
+later, which skill kits need), then once per computer:
 
 ```console
-./setup.sh
+sbx login                                         # Docker sign-in, to pull the skill kits
+sbx secret set github --command 'gh auth token'   # optional: git push and gh in sandboxes
 ```
 
-The script checks that `sbx` is v0.48.0 or later, signs you in to Docker, and can let
-sandboxes use your GitHub CLI login. Every step asks first, so it's safe to run again.
+The second line lets sandboxes use your GitHub CLI login: Docker runs `gh auth token`
+on your computer when needed, so the token never enters the sandbox. It needs `gh`
+signed in on your computer (`gh auth login`).
 
 ### Model access
 
-The script doesn't set this up: each agent asks you to sign in the first time it
-starts in a sandbox (in Claude Code, `/login`). That sign-in is stored inside the
+Nothing to set up: each agent asks you to sign in the first time it starts in a
+sandbox (in Claude Code, `/login`). That sign-in is stored inside the
 sandbox, so it survives stopping and restarting but not `sbx rm`, and the agent can
 read it.
 
