@@ -4,46 +4,35 @@
 #
 #   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
 #
-# Skills: the 27 Matt Pocock skills from gpatrikdev/agent-tooling, each pinned to a
-# version. To change one, bump its version here and recreate the sandbox. Docker puts
-# them into whichever skills folder the chosen agent reads.
+# Skills: the matt-pocock kit set from gpatrikdev/agent-tooling, which bundles all 27
+# Matt Pocock skills in one signed image. Pinned by digest, so the environment only
+# changes when this file does. Docker puts the skills into whichever skills folder
+# the chosen agent reads.
 #
-# MCP: none yet. Note that with no servers declared, sandboxes from this file run in
-# dynamic MCP mode (the agent can attach any server registered on your machine).
-# Declaring at least one server under mcp.servers makes the set static.
-# See https://github.com/docker/sbx-releases/issues/859
+# To update: publish a new set version in agent-tooling, then replace the tag and
+# digest below (the publish-set run summary prints both) and recreate the sandbox.
+#
+# MCP: no servers, and static mode, so the agent can't attach servers registered on
+# your computer either. See the note under `mcp:` below.
 
 schemaVersion: "1"
 
 kits:
-  - docker.io/cicauxd/skill-ask-matt:1.0.0
-  - docker.io/cicauxd/skill-code-review:1.0.0
-  - docker.io/cicauxd/skill-codebase-design:1.0.0
-  - docker.io/cicauxd/skill-diagnosing-bugs:1.0.0
-  - docker.io/cicauxd/skill-domain-modeling:1.0.0
-  - docker.io/cicauxd/skill-grill-me:1.0.0
-  - docker.io/cicauxd/skill-grill-with-docs:1.0.0
-  - docker.io/cicauxd/skill-grilling:1.0.0
-  - docker.io/cicauxd/skill-handoff:1.0.0
-  - docker.io/cicauxd/skill-implement-spec:1.0.0
-  - docker.io/cicauxd/skill-implement:1.0.0
-  - docker.io/cicauxd/skill-improve-codebase-architecture:1.0.0
-  - docker.io/cicauxd/skill-pr:1.0.0
-  - docker.io/cicauxd/skill-prototype:1.0.0
-  - docker.io/cicauxd/skill-research:1.0.0
-  - docker.io/cicauxd/skill-retro:1.0.0
-  - docker.io/cicauxd/skill-setup-matt-pocock-skills:1.0.0
-  - docker.io/cicauxd/skill-tdd:1.0.0
-  - docker.io/cicauxd/skill-teach:1.0.0
-  - docker.io/cicauxd/skill-to-questionnaire:1.0.0
-  - docker.io/cicauxd/skill-to-spec:1.0.0
-  - docker.io/cicauxd/skill-to-tickets:1.0.0
-  - docker.io/cicauxd/skill-triage:1.0.0
-  - docker.io/cicauxd/skill-wait-what:1.0.0
-  - docker.io/cicauxd/skill-wayfinder:1.0.0
-  - docker.io/cicauxd/skill-wizard:1.0.0
-  - docker.io/cicauxd/skill-writing-for-agents:1.0.0
+  # TODO before merging: replace the digest with the one printed by the
+  # set/matt-pocock/v1.0.0 publish run in agent-tooling.
+  - docker.io/cicauxd/skillset-matt-pocock:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
 
 sandboxOptions:
   # Only the pinned skills above; keep the shared host skills store out.
   skills: "off"
+
+mcp:
+  # An empty list means "static mode, no servers" (like `sbx create --static-mcp
+  # none`). Files merged after this one can still add servers; the merged list is
+  # then the exact static set.
+  #
+  # Needs an sbx release with the fix for docker/sbx-releases#859. Older releases
+  # ignore the empty list and run in dynamic mode, where the agent can attach any
+  # server registered on your computer. Check with `sbx inspect <name>`: the MCP mode
+  # must say static.
+  servers: []
