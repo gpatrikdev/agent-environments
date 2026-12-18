@@ -1,4 +1,4 @@
-# base — shared settings for everyday work, the same for every agent.
+# base: shared settings for everyday work, the same for every agent.
 #
 # This file has no agent on purpose. Combine it with one file from agents/:
 #
