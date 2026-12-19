@@ -5,7 +5,7 @@ extra environments you pass.
 
 ```mermaid
 flowchart LR
-    B["base<br/>skills, MCP"] --> R{{"sbx env run"}}
+    B["base<br/>skills, rules, MCP"] --> R{{"sbx env run"}}
     W["web<br/>kits, MCP"] -.-> R
     A["agents/claude"] --> R
     C["agents/codex"] -.-> R
