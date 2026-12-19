@@ -10,7 +10,10 @@
 # the chosen agent reads.
 #
 # To update: publish a new set version in agent-tooling, then replace the tag and
-# digest below (the publish-set run summary prints both) and recreate the sandbox.
+# digest below (the publish-kit run summary prints both) and recreate the sandbox.
+#
+# Rules: the agent-rules kit from agent-tooling (kits/agent-rules/AGENTS.md), added to
+# the agent's instructions file. Pinned by digest the same way.
 #
 # MCP: no servers, and static mode, so the agent can't attach servers registered on
 # your computer either. See the note under `mcp:` below.
@@ -21,6 +24,11 @@ kits:
   # TODO before merging: replace the digest with the one printed by the
   # set/matt-pocock/v1.0.0 publish run in agent-tooling.
   - docker.io/cicauxd/skillset-matt-pocock:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
+
+  # Our rules for every agent (agent-tooling kits/agent-rules/AGENTS.md), added to
+  # the agent's instructions file. TODO before merging: replace the digest with the
+  # one printed by the kit/agent-rules/v1.0.0 publish run.
+  - docker.io/cicauxd/kit-agent-rules:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
 
 sandboxOptions:
   # Only the pinned skills above; keep the shared host skills store out.
