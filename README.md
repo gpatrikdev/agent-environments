@@ -6,16 +6,16 @@ extra environments you pass.
 ```mermaid
 flowchart LR
     B["base<br/>skills, MCP"] --> R{{"sbx env run"}}
-    W["web<br/>kits, MCP"] -.-> R
+    W["web<br/>browser kits"] --> R
     A["agents/claude"] --> R
     C["agents/codex"] -.-> R
     R --> S["sandbox"]
 
     classDef example fill:none,stroke:#999,stroke-dasharray:4 4,color:#999
-    class W,C example
+    class C example
 ```
 
-Dashed: examples of what can be added.
+Dashed: an example of what can be added.
 
 ## Setup
 
@@ -32,8 +32,16 @@ From your project folder:
 sbx env run ~/agent-environments/base ~/agent-environments/agents/claude --name my-project
 ```
 
-## Update skills
+With browser tools, add `web`, then allow each site the agent should open (from a second
+terminal):
+
+```console
+sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude --name my-project
+sbx policy allow network --sandbox my-project example.com
+```
+
+## Update
 
 1. Release a new set in [agent-tooling](https://github.com/gpatrikdev/agent-tooling).
-2. Put its tag and digest in `base/sbxenv.yaml`.
+2. Put its tag and digest in `base/sbxenv.yaml` or `web/sbxenv.yaml`.
 3. Recreate the sandbox: `sbx rm my-project`, then run it again.
