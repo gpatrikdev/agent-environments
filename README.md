@@ -6,7 +6,7 @@ extra environments you pass.
 ```mermaid
 flowchart LR
     B["base<br/>skills, rules, MCP"] --> R{{"sbx env run"}}
-    W["web<br/>kits, MCP"] -.-> R
+    W["web<br/>browser kits"] --> R
     A["agents/claude"] --> R
     C["agents/codex"] -.-> R
     R --> S["sandbox"]
@@ -42,6 +42,6 @@ sbx policy allow network --sandbox my-project example.com
 
 ## Update
 
-1. Release a new set in [agent-tooling](https://github.com/gpatrikdev/agent-tooling).
+1. Release a new set or kit in [agent-tooling](https://github.com/gpatrikdev/agent-tooling).
 2. Put its tag and digest in `base/sbxenv.yaml` or `web/sbxenv.yaml`.
 3. Recreate the sandbox: `sbx rm my-project`, then run it again.
