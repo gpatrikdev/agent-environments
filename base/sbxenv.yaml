@@ -21,14 +21,11 @@
 schemaVersion: "1"
 
 kits:
-  # TODO before merging: replace the digest with the one printed by the
-  # set/matt-pocock/v1.0.0 publish run in agent-tooling.
-  - docker.io/cicauxd/skillset-matt-pocock:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
+  - docker.io/cicauxd/skillset-matt-pocock:1.0.0@sha256:fb9806cbad769ee1291cb7ca060c33e192296a566e8ceaf5fc6318c14e802a16
 
   # Our rules for every agent (agent-tooling kits/agent-rules/AGENTS.md), added to
-  # the agent's instructions file. TODO before merging: replace the digest with the
-  # one printed by the kit/agent-rules/v1.0.0 publish run.
-  - docker.io/cicauxd/kit-agent-rules:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
+  # the agent's instructions file.
+  - docker.io/cicauxd/kit-agent-rules:1.0.0@sha256:dcc5311284aa0d011eabc0463667bc8221407eaba90786b65e890c1a544163ee
 
 sandboxOptions:
   # Only the pinned skills above; keep the shared host skills store out.
