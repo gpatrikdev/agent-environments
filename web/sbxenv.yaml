@@ -2,9 +2,13 @@
 #
 #   sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude
 #
-# The web kit set from gpatrikdev/agent-tooling: Docker's Playwright kit (headless
-# Chromium, Node), Vercel's agent-browser CLI and the map-web-app skill. Pinned by
-# digest, like base.
+# Two kits, both pinned by digest like base:
+#
+# - Docker's Playwright kit: headless Chromium, its system libraries and Node. It
+#   needs apt and bash from the agent's base, so it can't be inside a kit set; it is
+#   checked here, when the sandbox is created with the agent.
+# - The web kit set from gpatrikdev/agent-tooling: Vercel's agent-browser CLI (which
+#   drives that Chromium) and the map-web-app skill.
 #
 # Sites the agent should open must be allowed for the sandbox, on your computer:
 #
@@ -13,6 +17,8 @@
 schemaVersion: "1"
 
 kits:
+  - docker.io/sbx/playwright:1.65.1-0@sha256:542aa02c1744cab2d44c50ec4abb8fc615be7d6045453c72ed6f27d49515731f
+
   # TODO before merging: replace the digest with the one printed by the
   # set/web/v1.0.0 publish run in agent-tooling.
   - docker.io/cicauxd/skillset-web:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
