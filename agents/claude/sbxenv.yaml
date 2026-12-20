@@ -3,7 +3,8 @@
 # Only what is specific to this agent goes here. Shared settings (skills, MCP) live
 # in ../../base; combine the two when starting a sandbox:
 #
-#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
+#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude \
+#     --name my-project --env-arg project="$PWD"
 #
 # Model access: a Claude subscription (type /login inside Claude Code) or an
 # Anthropic API key (sbx secret set anthropic). Either way Docker's proxy keeps the
