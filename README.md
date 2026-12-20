@@ -29,14 +29,16 @@ sbx policy init balanced
 From your project folder:
 
 ```console
-sbx env run ~/agent-environments/base ~/agent-environments/agents/claude --name my-project
+sbx env run ~/agent-environments/base ~/agent-environments/agents/claude --name my-project --env-arg project="$PWD"
 ```
+
+`project` is the folder mounted into the sandbox. Without it, nothing is mounted.
 
 With browser tools, add `web`, then allow each site the agent should open (from a second
 terminal):
 
 ```console
-sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude --name my-project
+sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude --name my-project --env-arg project="$PWD"
 sbx policy allow network --sandbox my-project example.com
 ```
 

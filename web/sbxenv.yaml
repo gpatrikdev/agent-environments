@@ -1,6 +1,7 @@
 # web: browser tools for mapping and testing web apps. Add it between base and an agent:
 #
-#   sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude
+#   sbx env run ~/agent-environments/base ~/agent-environments/web ~/agent-environments/agents/claude \
+#     --name my-project --env-arg project="$PWD"
 #
 # Two kits, both pinned by digest like base:
 #

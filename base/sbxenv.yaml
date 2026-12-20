@@ -1,8 +1,14 @@
 # base: shared settings for everyday work, the same for every agent.
 #
-# This file has no agent on purpose. Combine it with one file from agents/:
+# This file has no agent on purpose. Combine it with one file from agents/, and pass
+# the project folder to mount, from that folder:
 #
-#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude
+#   sbx env run ~/agent-environments/base ~/agent-environments/agents/claude \
+#     --name my-project --env-arg project="$PWD"
+#
+# Workspace: the `project` argument. Without a `workspace`, sbx mounts no host folder
+# at all, and it doesn't fall back to the current directory. ${{ env.projectDir }}
+# won't do either: it is the first path passed, which is this folder.
 #
 # Skills: the matt-pocock kit set from gpatrikdev/agent-tooling, which bundles all 27
 # Matt Pocock skills in one signed image. Pinned by digest, so the environment only
@@ -19,6 +25,13 @@
 # your computer either. See the note under `mcp:` below.
 
 schemaVersion: "1"
+
+args:
+  project:
+    required: true
+    description: Absolute path of the project folder to mount, usually "$PWD".
+
+workspace: "${{ env.args.project }}"
 
 kits:
   - docker.io/cicauxd/skillset-matt-pocock:1.0.0@sha256:fb9806cbad769ee1291cb7ca060c33e192296a566e8ceaf5fc6318c14e802a16
