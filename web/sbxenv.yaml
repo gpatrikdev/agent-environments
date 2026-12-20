@@ -19,6 +19,4 @@ schemaVersion: "1"
 kits:
   - docker.io/sbx/playwright:1.65.1-0@sha256:542aa02c1744cab2d44c50ec4abb8fc615be7d6045453c72ed6f27d49515731f
 
-  # TODO before merging: replace the digest with the one printed by the
-  # set/web/v1.0.0 publish run in agent-tooling.
-  - docker.io/cicauxd/skillset-web:1.0.0@sha256:REPLACE_WITH_PUBLISHED_DIGEST
+  - docker.io/cicauxd/skillset-web:1.0.0@sha256:84a64d7f2362edba6489a47e52eb1f33c3a8edb3a76999ca46db9276e7d034ea
